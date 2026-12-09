@@ -1,0 +1,37 @@
+name: image
+
+# Builds the ComfyUI server image the GPU marketplaces pull. The package is
+# public (the repository is public), so Vast.ai can pull it without a login.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/ai-video-studio-comfyui:latest
+            ghcr.io/${{ github.repository_owner }}/ai-video-studio-comfyui:${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.description=ComfyUI server for Universal AI Video Studio (Wan 2.2 / LTX-2)

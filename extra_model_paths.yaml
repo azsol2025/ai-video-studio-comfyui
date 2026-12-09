@@ -1,0 +1,16 @@
+# ComfyUI reads this through --extra-model-paths-config so the model files live
+# on the mounted disk instead of inside the image layer. The same layout is used
+# by deploy/salad/extra_model_paths.yaml.
+#
+# `unet` must be listed: UnetLoaderGGUF reads the "unet" folder, and without
+# this key it never sees the Wan 2.2 GGUF file that start.sh downloads.
+aivs:
+  base_path: /opt/comfy/models
+  checkpoints: checkpoints
+  diffusion_models: diffusion_models
+  unet: diffusion_models
+  text_encoders: text_encoders
+  clip: text_encoders
+  vae: vae
+  loras: loras
+  upscale_models: upscale_models
